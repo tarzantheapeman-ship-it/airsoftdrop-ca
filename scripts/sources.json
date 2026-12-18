@@ -1,0 +1,452 @@
+{
+  "minDiscountPct": 10,
+  "fxRates": {
+    "CAD": 1.0,
+    "USD": 1.40
+  },
+  "canadianBrands": [
+    "Maple Armouries",
+    "Maple Airsoft Supply",
+    "Raven Evolution",
+    "BB Bastard",
+    "AD Custom",
+    "BlackBlitz",
+    "BlackBlitz Airsoft",
+    "Trigger Airsoft",
+    "Perroz Designs",
+    "LOF Defence",
+    "Airsoft Depot",
+    "DSG Airsoft",
+    "Niagara Quartermaster"
+  ],
+  "globalExcludeKeywords": [
+    "gift card",
+    "gift certificate",
+    "4.5mm",
+    ".177",
+    "steel bb",
+    "steele bb",
+    "lead pellet",
+    "pellet rifle",
+    "pellet gun",
+    "pellet pistol",
+    "airgun",
+    "air rifle",
+    "confetti cannon",
+    "firearms safety course",
+    "do not purchase",
+    "shipping insurance",
+    "tech service",
+    "bench fee",
+    "admission",
+    "game pass",
+    "field pass",
+    "event ticket",
+    "rental package",
+    "consignment fee"
+  ],
+  "shopifyCollections": [
+    {
+      "retailer": "Trigger Airsoft",
+      "baseUrl": "https://triggerairsoft.com",
+      "collection": "airsoft-sale",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 4,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "BlackBlitz Airsoft",
+      "baseUrl": "https://blackblitzairsoft.com",
+      "collection": "on-sale",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "BlackBlitz Airsoft",
+      "baseUrl": "https://blackblitzairsoft.com",
+      "collection": "hot-deals",
+      "dealType": "Clearance",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "BlackBlitz Airsoft",
+      "baseUrl": "https://blackblitzairsoft.com",
+      "collection": "refurbished",
+      "dealType": "Refurbished / Boneyard",
+      "finalSale": true,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Gear Up Airsoft",
+      "baseUrl": "https://gearupairsoft.com",
+      "collection": "holiday-sale",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Gear Up Airsoft",
+      "baseUrl": "https://gearupairsoft.com",
+      "collection": "raven-in-discount",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Gear Up Airsoft",
+      "baseUrl": "https://gearupairsoft.com",
+      "collection": "black-friday-sale",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Spades Tactical",
+      "baseUrl": "https://www.spadestactical.com",
+      "collection": "on-sale",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "007 Airsoft",
+      "baseUrl": "https://www.007airsoft.com",
+      "collection": "deals",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "007 Airsoft",
+      "baseUrl": "https://www.007airsoft.com",
+      "collection": "all",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "DSG Airsoft",
+      "baseUrl": "https://dsgairsoft.ca",
+      "collection": "clearance",
+      "dealType": "Clearance",
+      "finalSale": true,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "DSG Airsoft",
+      "baseUrl": "https://dsgairsoft.ca",
+      "collection": "condor-sale",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Niagara Quartermaster",
+      "baseUrl": "https://niagaraquartermaster.com",
+      "collection": "all",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Maple Airsoft Supply",
+      "baseUrl": "https://www.mapleairsoftsupply.ca",
+      "collection": "all",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "District Airsoft",
+      "baseUrl": "https://www.districtairsoft.ca",
+      "collection": "airsoft-sale-canada",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "District Airsoft",
+      "baseUrl": "https://www.districtairsoft.ca",
+      "collection": "special-offer-airsoft",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 1,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "DMZ Canada",
+      "baseUrl": "https://dmzcanada.com",
+      "collection": "all",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3,
+      "affiliateParams": {}
+    },
+    {
+      "retailer": "Airsoft Assault",
+      "baseUrl": "https://airsoftassault.ca",
+      "collection": "sale-items",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2,
+      "affiliateParams": {}
+    }
+  ],
+  "woocommerceSources": [
+    {
+      "retailer": "Taktik Airsoft",
+      "baseUrl": "https://taktikairsoft.com",
+      "currency": "CAD",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 4,
+      "knownBrands": [
+        "G&G Armament", "G&G", "VFC", "Krytac", "Tokyo Marui", "Arcturus", "LCT",
+        "E&L", "E&C", "CYMA", "KWA", "Umarex", "WE-Tech", "WE", "Action Army",
+        "Acetech", "PTS", "Maple Leaf", "Gate", "Perun", "Maxx", "Condor",
+        "Emerson", "WADSN", "BLS", "Silverback", "GHK", "ICS", "Classic Army",
+        "Double Eagle", "Specna Arms", "ASG", "KJ Works", "KJW", "Nuprol",
+        "Valken", "Matrix", "Lancer Tactical", "PolarStar", "Wolverine", "Lonex",
+        "SHS", "ZCI", "Prometheus", "LayLax", "Modify", "Novritsch", "S&T",
+        "Ares", "Amoeba", "Cybergun", "Puff Dino", "Enola Gaye", "FMA",
+        "TMC", "Mechanix", "Pyramex", "ESS", "Revision", "OneTigris", "Amomax",
+        "Cytac", "Holosun", "Vortex", "Vector Optics", "Guarder", "CowCow",
+        "AIP", "5KU", "Wii Tech", "Retro Arms", "ASG", "SRC", "Raven Evolution",
+        "Army Armament", "Well", "JG", "Snow Wolf", "King Arms", "G&P", "HFC"
+      ],
+      "excludeKeywords": []
+    }
+  ],
+  "opencartSources": [
+    {
+      "retailer": "Andy's Airsoft",
+      "baseUrl": "https://andysairsoft.ca",
+      "path": "/index.php?route=product/special&limit=100",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3
+    }
+  ],
+  "oscommerceSources": [
+    {
+      "retailer": "Airsoft Depot",
+      "baseUrl": "https://airsoftdepot.ca/store",
+      "path": "/specials.php",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 5
+    }
+  ],
+  "shift4shopSources": [
+    {
+      "retailer": "Toronto Airsoft",
+      "baseUrl": "https://www.torontoairsoft.com",
+      "path": "/2026-Holiday-Boxing-Day-Sales_c_697.html",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 1
+    }
+  ],
+  "retailers": {
+    "Trigger Airsoft": {
+      "name": "Trigger Airsoft",
+      "hq": "Richmond, BC",
+      "freeShippingOver": 300,
+      "promoNote": "Active airsoft sale across AEGs, GBBs, optics, BBs & upgrade parts",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns (30-day warranty on guns)",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://triggerairsoft.com/collections/airsoft-sale"
+    },
+    "BlackBlitz Airsoft": {
+      "name": "BlackBlitz Airsoft",
+      "hq": "Waterloo, ON",
+      "freeShippingOver": 250,
+      "promoNote": "On-sale deals, Hot Deals & Refurbished tech builds (real-time inventory)",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "30-day standard returns; refurbished items final sale",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://blackblitzairsoft.com/collections/on-sale"
+    },
+    "Gear Up Airsoft": {
+      "name": "Gear Up Airsoft",
+      "hq": "Markham, ON",
+      "freeShippingOver": 300,
+      "promoNote": "Holiday markdowns & Raven Evolution specials; Canadian price match policy",
+      "finalSale": false,
+      "priceMatchDays": 7,
+      "returnNote": "In-store & online returns; price match across Canadian retailers",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://gearupairsoft.com/collections/holiday-sale"
+    },
+    "Taktik Airsoft": {
+      "name": "Taktik Airsoft",
+      "hq": "Montreal, QC",
+      "freeShippingOver": 250,
+      "promoNote": "150+ active CAD markdowns across rifles, internals, optics & tactical gear",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns (Quebec specialist)",
+      "affiliateNetwork": "Direct / WooCommerce",
+      "saleUrl": "https://taktikairsoft.com/"
+    },
+    "Spades Tactical": {
+      "name": "Spades Tactical",
+      "hq": "Surrey, BC",
+      "freeShippingOver": 250,
+      "promoNote": "West Coast sale collection covering tactical gear, replicas & accessories",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://www.spadestactical.com/collections/on-sale"
+    },
+    "007 Airsoft": {
+      "name": "007 Airsoft",
+      "hq": "Calgary, AB",
+      "freeShippingOver": 300,
+      "promoNote": "Canada's airsoft supplier since 1998 — active deals on tracers, guns & gear",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns (final sale items marked)",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://www.007airsoft.com/collections/deals"
+    },
+    "Airsoft Depot": {
+      "name": "Airsoft Depot",
+      "hq": "Scarborough, ON",
+      "freeShippingOver": 250,
+      "promoNote": "Weekly specials on AD Custom AEGs, E&C replicas, magazines & parts",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns",
+      "affiliateNetwork": "Direct",
+      "saleUrl": "https://airsoftdepot.ca/store/specials.php"
+    },
+    "Andy's Airsoft": {
+      "name": "Andy's Airsoft",
+      "hq": "Charlottetown, PE",
+      "freeShippingOver": 300,
+      "promoNote": "East Coast airsoft specials & consignment drops across Canada",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "Standard returns; consignment/clearance items sold as-is",
+      "affiliateNetwork": "Direct",
+      "saleUrl": "https://andysairsoft.ca/index.php?route=product/special"
+    },
+    "Toronto Airsoft": {
+      "name": "Toronto Airsoft",
+      "hq": "Toronto, ON",
+      "freeShippingOver": 250,
+      "promoNote": "Holiday & Boxing Day sales plus clearance markdowns",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns",
+      "affiliateNetwork": "Direct",
+      "saleUrl": "https://www.torontoairsoft.com/2026-Holiday-Boxing-Day-Sales_c_697.html"
+    },
+    "DSG Airsoft": {
+      "name": "DSG Airsoft",
+      "hq": "Ontario, CA",
+      "freeShippingOver": 250,
+      "promoNote": "Condor tactical gear markdowns & clearance drops",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "Standard returns; clearance items final sale",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://dsgairsoft.ca/collections/clearance"
+    },
+    "Niagara Quartermaster": {
+      "name": "Niagara Quartermaster",
+      "hq": "St. Catharines, ON",
+      "freeShippingOver": 250,
+      "promoNote": "Airsoft, surplus & tactical gear deals shipped Canada-wide",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://niagaraquartermaster.com/"
+    },
+    "Maple Airsoft Supply": {
+      "name": "Maple Airsoft Supply",
+      "hq": "Waterloo, ON",
+      "freeShippingOver": 200,
+      "promoNote": "Canadian AEG maker (Maple Armouries Marauder / Blackout) & upgrade parts",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "Canadian manufacturer warranty & returns",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://www.mapleairsoftsupply.ca/"
+    },
+    "District Airsoft": {
+      "name": "District Airsoft",
+      "hq": "Gatineau, QC",
+      "freeShippingOver": 200,
+      "promoNote": "Ottawa–Gatineau region airsoft sales & special offers",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://www.districtairsoft.ca/collections/airsoft-sale-canada"
+    },
+    "DMZ Canada": {
+      "name": "DMZ Canada",
+      "hq": "St. Catharines, ON",
+      "freeShippingOver": 250,
+      "promoNote": "Ontario airsoft & paintball shop with rolling catalog markdowns",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "In-store & online returns",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://dmzcanada.com/"
+    },
+    "Airsoft Assault": {
+      "name": "Airsoft Assault",
+      "hq": "Ontario, CA",
+      "freeShippingOver": 250,
+      "promoNote": "Curated airsoft sale collection",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "Online & in-store returns",
+      "affiliateNetwork": "Direct / Shopify",
+      "saleUrl": "https://airsoftassault.ca/collections/sale-items"
+    }
+  },
+  "affiliateTemplates": {
+    "Trigger Airsoft": "",
+    "BlackBlitz Airsoft": "",
+    "Gear Up Airsoft": "",
+    "Taktik Airsoft": "",
+    "Spades Tactical": "",
+    "007 Airsoft": "",
+    "Airsoft Depot": "",
+    "Andy's Airsoft": "",
+    "Toronto Airsoft": "",
+    "DSG Airsoft": "",
+    "Niagara Quartermaster": "",
+    "Maple Airsoft Supply": "",
+    "District Airsoft": "",
+    "DMZ Canada": "",
+    "Airsoft Assault": ""
+  },
+  "notes": "To monetize via affiliate links, set affiliateTemplates[retailer] to a wrapper template containing {url}."
+}

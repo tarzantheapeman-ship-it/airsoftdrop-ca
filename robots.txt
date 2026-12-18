@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airsoftdrop-ca.pages.dev/sitemap.xml
