@@ -43,7 +43,16 @@
     "field pass",
     "event ticket",
     "rental package",
-    "consignment fee"
+    "consignment fee",
+    "riot ball",
+    "nylon ball",
+    "rubber ball",
+    "paintball",
+    ".68 cal",
+    ".50 cal",
+    ".43 cal",
+    "pepperball",
+    "byrna"
   ],
   "shopifyCollections": [
     {
@@ -264,6 +273,82 @@
       "maxPages": 1
     }
   ],
+  "zencartSources": [
+    {
+      "retailer": "Airsoft Parts Canada",
+      "baseUrl": "https://www.airsoftparts.ca/store2",
+      "path": "/index.php?main_page=specials",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 5
+    }
+  ],
+  "replicaAirgunsSources": [
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-rifles",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 4
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-pistols",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 4
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-smgs",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-shotguns",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-sniper-rifles",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-mags",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 3
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-bbs",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2
+    },
+    {
+      "retailer": "Replica Airguns",
+      "baseUrl": "https://www.replicaairguns.ca",
+      "path": "/airsoft-grenades",
+      "dealType": "Sale",
+      "finalSale": false,
+      "maxPages": 2
+    }
+  ],
   "retailers": {
     "Trigger Airsoft": {
       "name": "Trigger Airsoft",
@@ -429,6 +514,28 @@
       "returnNote": "Online & in-store returns",
       "affiliateNetwork": "Direct / Shopify",
       "saleUrl": "https://airsoftassault.ca/collections/sale-items"
+    },
+    "Replica Airguns": {
+      "name": "Replica Airguns",
+      "hq": "Vernon, BC",
+      "freeShippingOver": 300,
+      "promoNote": "6mm airsoft rifle, SMG & sniper markdowns (4.5mm steel BB/pellet airguns filtered out)",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "30-day standard returns",
+      "affiliateNetwork": "Direct",
+      "saleUrl": "https://www.replicaairguns.ca/airsoft-rifles"
+    },
+    "Airsoft Parts Canada": {
+      "name": "Airsoft Parts Canada",
+      "hq": "Ontario, CA",
+      "freeShippingOver": 200,
+      "promoNote": "Canadian upgrade parts specialist — specials on hop-up rubbers, barrels, springs & internals",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "Online returns (Canadian parts specialist)",
+      "affiliateNetwork": "Direct",
+      "saleUrl": "https://www.airsoftparts.ca/store2/index.php?main_page=specials"
     }
   },
   "affiliateTemplates": {
@@ -446,7 +553,9 @@
     "Maple Airsoft Supply": "",
     "District Airsoft": "",
     "DMZ Canada": "",
-    "Airsoft Assault": ""
+    "Airsoft Assault": "",
+    "Replica Airguns": "",
+    "Airsoft Parts Canada": ""
   },
   "notes": "To monetize via affiliate links, set affiliateTemplates[retailer] to a wrapper template containing {url}."
 }

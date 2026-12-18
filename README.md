@@ -7,9 +7,9 @@ A Canadian airsoft gun, optic, magazine, upgrade part, and tactical gear deal ag
 - `index.html` — Responsive dark-tactical storefront & filter interface (Vanilla HTML/CSS/JS, zero build step)
 - `styles.css` — Dark charcoal/slate stylesheet with ranger green & tactical amber accents (mobile drawer, card grid with studio-staged product photos, compact table, compare & loadout modals)
 - `app.js` — Client-side search, airsoft faceted filtering (power source, platform, playstyle, finish, complete guns, MOSFET/ETU, full metal), FPS ↔ Joules (0.20g) unit toggle, cross-store matching, sorting, and saved loadout (`localStorage`)
-- `data/deals.json` — Normalized CAD deal catalog + retailer metadata across 15 Canadian airsoft retailers (Trigger Airsoft, BlackBlitz Airsoft, Gear Up Airsoft, Taktik Airsoft, Spades Tactical, 007 Airsoft, Airsoft Depot, Andy's Airsoft, Toronto Airsoft, DSG Airsoft, Niagara Quartermaster, Maple Airsoft Supply, District Airsoft, DMZ Canada, and Airsoft Assault)
-- `scripts/fetch_deals.py` — Zero-dependency Python 3 updater fetching public Shopify JSON endpoints, WooCommerce Store API v1, OpenCart specials, osCommerce specials, Shift4Shop sales, and optional CSV feeds (`--csv`)
-- `scripts/sources.json` — Retailer feed URLs, shipping/return metadata, Canadian brands, global exclusion rules (filtering out non-airsoft 4.5mm steel BB/pellet guns, gift cards, and event tickets), and affiliate link templates
+- `data/deals.json` — Normalized CAD deal catalog + retailer metadata across 17 Canadian airsoft retailers (Trigger Airsoft, BlackBlitz Airsoft, Gear Up Airsoft, Taktik Airsoft, Spades Tactical, 007 Airsoft, Airsoft Depot, Andy's Airsoft, Toronto Airsoft, DSG Airsoft, Niagara Quartermaster, Maple Airsoft Supply, District Airsoft, DMZ Canada, Airsoft Assault, Replica Airguns, and Airsoft Parts Canada)
+- `scripts/fetch_deals.py` — Zero-dependency Python 3 updater fetching public Shopify JSON endpoints, WooCommerce Store API v1, OpenCart specials, osCommerce specials, Shift4Shop sales, Zen Cart specials, Replica Airguns airsoft catalogs, and optional CSV feeds (`--csv`)
+- `scripts/sources.json` — Retailer feed URLs, shipping/return metadata, Canadian brands, global exclusion rules (filtering out non-airsoft 4.5mm steel BB/pellet guns, paintball/riot balls, gift cards, and event tickets), and affiliate link templates
 
 ## Run Locally
 
@@ -21,7 +21,7 @@ python3 -m http.server 8080
 
 ## Refresh Deals
 
-Fetch live automated feeds from all 15 Canadian airsoft retailers:
+Fetch live automated feeds from all 17 Canadian airsoft retailers:
 
 ```bash
 python3 scripts/fetch_deals.py

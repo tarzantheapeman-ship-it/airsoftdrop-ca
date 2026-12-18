@@ -58,7 +58,8 @@ KNOWN_BRANDS: list[str] = [
     "Helikon-Tex", "Mechanix Wear", "ESKI", "Titan", "Tenergy", "SkyRC", "Gens Ace",
     "Turnigy", "Matrix", "EF", "Elite Force", "HK", "Heckler & Koch", "SIG Air",
     "Sig Sauer", "EMG", "AW Custom", "Armorer Works", "Salient Arms", "STI",
-    "Secutor", "KLI", "B&T", "H&K", "Boneyard"
+    "Secutor", "KLI", "B&T", "H&K", "Boneyard", "PDI", "Madbull", "Angel Custom",
+    "Nine Ball", "Deep Fire", "Systema", "Crosman", "Tornado"
 ]
 
 BRAND_ALIASES: dict[str, str] = {
@@ -160,6 +161,7 @@ GENERIC_VENDOR_NAMES = {
     "dsg airsoft", "niagara quartermaster", "district airsoft", "dmz canada",
     "dmz paintball & airsoft", "airsoft assault", "taktik airsoft",
     "andy's airsoft", "airsoft depot", "toronto airsoft",
+    "replica airguns", "airsoft parts canada",
 }
 
 
@@ -280,7 +282,7 @@ EXTERNAL_PART_KW = (
 
 SNIPER_KW = (
     "sniper rifle", "bolt action", "bolt-action", "vsr-10", "vsr10", "ssg10",
-    "ssg24", "ssg96", "srs-a2", "srs ", "tac-41", "tac41", "l96", "mb01", "mb03",
+    "ssg24", "ssg96", "srs-a2", "srs-a1", "silverback srs", "tac-41", "tac41", "l96", "mb01", "mb03",
     "m24 ", "m40a3", "bar-10", "bar10", "striker as01", "striker as02", "as01",
     "as02", "as03", "svd dragunov", "kar98k", "m1903", "basr",
 )
@@ -1053,6 +1055,196 @@ def fetch_shift4shop_source(src: dict[str, Any], cfg: dict[str, Any]) -> list[di
     return deals
 
 
+def fetch_zencart_source(src: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    """Parse Zen Cart specials pages (e.g. Airsoft Parts Canada)."""
+    deals: list[dict[str, Any]] = []
+    retailer = src["retailer"]
+    base = src["baseUrl"].rstrip("/")
+    path = src["path"]
+    max_pages = int(src.get("maxPages", 5))
+    min_disc = int(cfg.get("minDiscountPct", 10))
+    global_excl = [k.lower() for k in cfg.get("globalExcludeKeywords", [])]
+    local_excl = [k.lower() for k in (src.get("excludeKeywords") or [])]
+    seen_urls: set[str] = set()
+
+    for page in range(1, max_pages + 1):
+        sep = "&" if "?" in path else "?"
+        endpoint = f"{base}{path}" if page == 1 else f"{base}{path}{sep}page={page}"
+        try:
+            raw_html = fetch_text(endpoint)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            print(f"[warn] {retailer} (zencart) page {page}: {exc}", file=sys.stderr)
+            break
+
+        cards = re.split(r'class="[^"]*specialsListBoxContents[^"]*"', raw_html)[1:]
+        if not cards:
+            break
+        new_count = 0
+
+        for card in cards:
+            reg_m = re.search(r'class="normalprice"[^>]*>(.*?)</span>', card, re.S)
+            sale_m = re.search(r'class="productSpecialPrice"[^>]*>(.*?)</span>', card, re.S)
+            if not reg_m or not sale_m:
+                continue
+            reg = parse_price_num(reg_m.group(1))
+            sale = parse_price_num(sale_m.group(1))
+            if not (reg > sale > 0):
+                continue
+            disc = round((1 - sale / reg) * 100)
+            if disc < min_disc or disc > 90:
+                continue
+
+            links = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+            href = ""
+            raw_title = ""
+            for h_cand, inner in links:
+                text_only = re.sub(r"<[^>]+>", "", inner).strip()
+                if text_only:
+                    href = htmllib.unescape(h_cand).strip()
+                    raw_title = text_only
+                    break
+            if not href or not raw_title:
+                continue
+            href = re.sub(r"([?&])zenid=[^&]+&?", r"\1", href).rstrip("?&")
+            product_url = href if href.startswith("http") else f"{base}/{href.lstrip('/')}"
+            if product_url in seen_urls:
+                continue
+            seen_urls.add(product_url)
+            new_count += 1
+
+            if should_exclude(raw_title, global_excl, local_excl):
+                continue
+
+            img_m = re.search(r'<img[^>]+src="([^"]+)"', card)
+            image_url = htmllib.unescape(img_m.group(1)).strip() if img_m else None
+            if image_url and not image_url.startswith("http"):
+                image_url = f"{base}/{image_url.lstrip('/')}"
+            in_stock = "out of stock" not in card.lower() and "sold out" not in card.lower()
+
+            deal = build_deal(
+                retailer=retailer,
+                raw_brand="",
+                raw_title=raw_title,
+                extra_text="",
+                sale=sale,
+                reg=reg,
+                disc=disc,
+                deal_type=src.get("dealType", "Sale"),
+                in_stock=in_stock,
+                final_sale=bool(src.get("finalSale", False)),
+                image_url=image_url,
+                product_url=product_url,
+                cfg=cfg,
+                affiliate_params=src.get("affiliateParams"),
+            )
+            if deal:
+                deals.append(deal)
+
+        if new_count == 0:
+            break
+
+    print(f"[ok] {retailer} (zencart): fetched {len(deals)} discounted items")
+    return deals
+
+
+def fetch_replicaairguns_source(src: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    """Parse Replica Airguns Canada airsoft category pages (.sb-listing-item cards)."""
+    deals: list[dict[str, Any]] = []
+    retailer = src["retailer"]
+    base = src["baseUrl"].rstrip("/")
+    path = src["path"]
+    max_pages = int(src.get("maxPages", 4))
+    page_size = int(src.get("pageSize", 24))
+    min_disc = int(cfg.get("minDiscountPct", 10))
+    global_excl = [k.lower() for k in cfg.get("globalExcludeKeywords", [])]
+    local_excl = [k.lower() for k in (src.get("excludeKeywords") or [])]
+    seen_urls: set[str] = set()
+
+    for page in range(max_pages):
+        start = page * page_size
+        sep = "&" if "?" in path else "?"
+        endpoint = f"{base}{path}" if page == 0 else f"{base}{path}{sep}start={start}"
+        try:
+            raw_html = fetch_text(endpoint)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            print(f"[warn] {retailer} ({path}) start={start}: {exc}", file=sys.stderr)
+            break
+
+        cards = re.split(r'class="[^"]*sb-listing-item[^"]*"', raw_html)[1:]
+        if not cards:
+            break
+        new_count = 0
+
+        for card in cards:
+            reg_m = re.search(r'class="[^"]*old-price[^"]*"[^>]*>(.*?)</span>', card, re.S)
+            sale_m = re.search(r'class="[^"]*discountPricePlaceHolder[^"]*"[^>]*>(.*?)</span>', card, re.S)
+            if not reg_m or not sale_m:
+                continue
+            reg = parse_price_num(reg_m.group(1))
+            sale = parse_price_num(sale_m.group(1))
+            if not (reg > sale > 0):
+                continue
+            disc = round((1 - sale / reg) * 100)
+            if disc < min_disc or disc > 90:
+                continue
+
+            name_m = re.search(r'class="item-name"[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+            if not name_m:
+                continue
+            href = htmllib.unescape(name_m.group(1)).strip()
+            if not href or href == "/":
+                continue
+            product_url = href if href.startswith("http") else f"{base}/{href.lstrip('/')}"
+            if product_url in seen_urls:
+                continue
+            seen_urls.add(product_url)
+            new_count += 1
+
+            raw_title = re.sub(r"<[^>]+>", "", name_m.group(2))
+            if should_exclude(raw_title, global_excl, local_excl):
+                continue
+
+            img_m = re.search(r"background:\s*url\(([^)]+)\)", card)
+            image_url = None
+            if img_m:
+                raw_img = htmllib.unescape(img_m.group(1)).strip().strip("'\"")
+                if raw_img:
+                    if raw_img.startswith("//"):
+                        image_url = "https:" + raw_img
+                    elif raw_img.startswith("http"):
+                        image_url = raw_img
+                    else:
+                        image_url = f"{base}/{raw_img.lstrip('/')}"
+
+            card_low = card.lower()
+            in_stock = "out of stock" not in card_low and "stock-unavailable" not in card_low and "sold out" not in card_low
+
+            deal = build_deal(
+                retailer=retailer,
+                raw_brand="",
+                raw_title=raw_title,
+                extra_text=path.replace("/", " ").replace("-", " "),
+                sale=sale,
+                reg=reg,
+                disc=disc,
+                deal_type=src.get("dealType", "Sale"),
+                in_stock=in_stock,
+                final_sale=bool(src.get("finalSale", False)),
+                image_url=image_url,
+                product_url=product_url,
+                cfg=cfg,
+                affiliate_params=src.get("affiliateParams"),
+            )
+            if deal:
+                deals.append(deal)
+
+        if new_count == 0 and f"start={start + page_size}" not in raw_html:
+            break
+
+    print(f"[ok] {retailer} ({path}): fetched {len(deals)} discounted items")
+    return deals
+
+
 def import_affiliate_csv(csv_path: Path, cfg: dict[str, Any]) -> list[dict[str, Any]]:
     deals: list[dict[str, Any]] = []
     min_disc = int(cfg.get("minDiscountPct", 10))
@@ -1148,6 +1340,8 @@ def main() -> int:
     parser.add_argument("--skip-opencart", action="store_true", help="Skip live OpenCart specials requests")
     parser.add_argument("--skip-oscommerce", action="store_true", help="Skip live osCommerce specials requests")
     parser.add_argument("--skip-shift4shop", action="store_true", help="Skip live Shift4Shop sale requests")
+    parser.add_argument("--skip-zencart", action="store_true", help="Skip live Zen Cart specials requests")
+    parser.add_argument("--skip-replicaairguns", action="store_true", help="Skip live Replica Airguns requests")
     args = parser.parse_args()
 
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
@@ -1187,6 +1381,16 @@ def main() -> int:
     if not args.skip_shift4shop:
         for src in cfg.get("shift4shopSources", []):
             for d in fetch_shift4shop_source(src, cfg):
+                merge_deal(d)
+
+    if not args.skip_zencart:
+        for src in cfg.get("zencartSources", []):
+            for d in fetch_zencart_source(src, cfg):
+                merge_deal(d)
+
+    if not args.skip_replicaairguns:
+        for src in cfg.get("replicaAirgunsSources", []):
+            for d in fetch_replicaairguns_source(src, cfg):
                 merge_deal(d)
 
     for csv_path in args.csv:
