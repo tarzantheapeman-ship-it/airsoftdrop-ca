@@ -52,7 +52,10 @@
     ".50 cal",
     ".43 cal",
     "pepperball",
-    "byrna"
+    "byrna",
+    "gelbee",
+    "gel blaster",
+    "hyper gel"
   ],
   "shopifyCollections": [
     {
@@ -536,6 +539,28 @@
       "returnNote": "Online returns (Canadian parts specialist)",
       "affiliateNetwork": "Direct",
       "saleUrl": "https://www.airsoftparts.ca/store2/index.php?main_page=specials"
+    },
+    "Canadian Tire": {
+      "name": "Canadian Tire",
+      "hq": "Toronto, ON",
+      "freeShippingOver": 99,
+      "promoNote": "6mm airsoft pistols, BBs & starter kits (import via Impact/CJ CSV; store-scoped pricing, appears when items are on sale)",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "90-day returns (in-store & online)",
+      "affiliateNetwork": "Impact / CJ",
+      "saleUrl": "https://www.canadiantire.ca/en/cat/sports-recreation/golf-precision-sports/airsoft-guns-accessories-DC0002443.html"
+    },
+    "Bass Pro Shops": {
+      "name": "Bass Pro Shops",
+      "hq": "Vaughan, ON / Winnipeg, MB (CA)",
+      "freeShippingOver": 149,
+      "promoNote": "Select 6mm airsoft items & Cabela's Canada Bargain Cave (import via Impact CSV; HTTP 403 on direct fetch)",
+      "finalSale": false,
+      "priceMatchDays": 0,
+      "returnNote": "60-day returns (in-store & online)",
+      "affiliateNetwork": "Impact",
+      "saleUrl": "https://www.basspro.ca/l/air-guns"
     }
   },
   "affiliateTemplates": {
@@ -555,7 +580,13 @@
     "DMZ Canada": "",
     "Airsoft Assault": "",
     "Replica Airguns": "",
-    "Airsoft Parts Canada": ""
+    "Airsoft Parts Canada": "",
+    "Canadian Tire": "",
+    "Bass Pro Shops": ""
   },
+  "manualCsvSources": [
+    "Canadian Tire (JS-rendered / store-scoped pricing — import via Impact/CJ affiliate CSV; no 6mm airsoft items on sale as of 2026-12-18)",
+    "Bass Pro Shops Canada / basspro.ca (HTTP 403 Akamai EdgeSuite block on direct fetch — import via Impact affiliate CSV)"
+  ],
   "notes": "To monetize via affiliate links, set affiliateTemplates[retailer] to a wrapper template containing {url}."
 }
